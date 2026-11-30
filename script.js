@@ -42,3 +42,16 @@ if (corner || toTop) {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
+// =========================
+// Startsidan: klick någonstans byter bakgrundsfärg
+// =========================
+if (document.body.classList.contains('startpage')) {
+  const colors = ['#fafafa', '#e2e554', '#8485f1', '#7d6b37', '#ae4f88'];
+  let i = 0;
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('a')) return;                  // klick på pilen ska bara öppna länken
+    i = (i + 1) % colors.length;                        // nästa färg, börjar om efter sista
+    document.body.style.setProperty('--start-bg', colors[i]);
+  });
+}

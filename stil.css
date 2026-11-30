@@ -307,8 +307,10 @@ dialog:focus-visible,
    STARTSIDAN
    ========================================================= */
 body.startpage {
-  background: #e2e554 url("bilder/bakgrund1.png") center / auto 25vh no-repeat;
   animation: bgBounce 1.5s ease-out forwards;
+  background: var(--start-bg, #fafafa) url("bilder/bakgrund1.png") center / auto 25vh no-repeat;
+  
+  transition: background-color 0.4s ease;   /* mjukt färgbyte */
 }
 
 /* ---------- pilar ---------- */
